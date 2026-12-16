@@ -16,8 +16,11 @@ export function toast(message) {
 
 let closeOpenModal = null;
 
+// Returns true when a sheet was open (and is now closed).
 export function closeModal() {
-  if (closeOpenModal) closeOpenModal(null);
+  if (!closeOpenModal) return false;
+  closeOpenModal(null);
+  return true;
 }
 
 /**
