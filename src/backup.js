@@ -1,4 +1,5 @@
 import { exportData } from './store.js';
+import { isNative, shareBackupFile } from './native.js';
 
 function fileName() {
   const d = new Date();
@@ -6,8 +7,12 @@ function fileName() {
   return `bad-hq-backup-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.json`;
 }
 
-// Browser: a normal file download.
+// Android app: share sheet. Browser: a normal file download.
 export async function saveBackupFile() {
+  if (isNative) {
+    await shareBackupFile(fileName(), exportData());
+    return 'Backup ready';
+  }
   const blob = new Blob([exportData()], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');

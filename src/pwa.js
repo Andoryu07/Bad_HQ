@@ -3,12 +3,10 @@
 // screen. The Android app already ships every file inside the APK, so it
 // does not need (or use) the service worker.
 
-export function isNativeApp() {
-  return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-}
+import { isNative } from './native.js';
 
 export async function setupOffline() {
-  if (isNativeApp() || !('serviceWorker' in navigator) || import.meta.env.DEV) return;
+  if (isNative || !('serviceWorker' in navigator) || import.meta.env.DEV) return;
   try {
     const { registerSW } = await import('virtual:pwa-register');
     registerSW({ immediate: true });

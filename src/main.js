@@ -17,6 +17,7 @@ import { newHabitView, editHabitView } from './views/form.js';
 import { detailView } from './views/detail.js';
 import { settingsView } from './views/settings.js';
 import { setupOffline } from './pwa.js';
+import { syncSystemBars } from './native.js';
 
 const app = document.getElementById('app');
 app.innerHTML = `<main class="shell"></main><nav class="dock" aria-label="Main"></nav>`;
@@ -74,6 +75,7 @@ function applyTheme() {
   const dark = pref === 'dark' || (pref === 'auto' && media.matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   document.querySelector('meta[name="theme-color"]').content = dark ? '#13120f' : '#f3eee3';
+  syncSystemBars(dark);
 }
 media.addEventListener('change', applyTheme);
 applyTheme();
