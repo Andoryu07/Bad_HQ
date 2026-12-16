@@ -81,6 +81,8 @@
   border: var(--bw) solid var(--line);
   border-radius: 12px;
   background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
   box-shadow: 3px 3px 0 var(--shadow);
   transition: transform 0.08s, box-shadow 0.08s;
 }
@@ -452,8 +454,10 @@ textarea.input {
   left: 50%;
   bottom: calc(var(--bottom) + 100px);
   z-index: 60;
+  width: max-content;
   max-width: calc(100% - 40px);
   padding: 12px 18px;
+  text-align: center;
   border: var(--bw) solid #141210;
   border-radius: 12px;
   background: #c6f432;

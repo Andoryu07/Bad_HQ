@@ -62,8 +62,7 @@ export function modal({ title, text = '', body = '', actions = [], accent }) {
     document.addEventListener('keydown', onKey);
     closeOpenModal = done;
     document.body.appendChild(overlay);
-    const first = sheet.querySelector('input, textarea, select');
-    if (first) first.focus();
+    sheet.querySelector('.actions .btn:last-child')?.focus({ preventScroll: true });
   });
 }
 

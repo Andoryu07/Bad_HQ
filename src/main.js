@@ -5,6 +5,7 @@ import './styles/base.css';
 import './styles/components.css';
 import './styles/home.css';
 import './styles/form.css';
+import './styles/detail.css';
 
 import { getState, subscribe } from './store.js';
 import { setRoutes, startRouter, match, currentPath } from './router.js';
@@ -12,6 +13,7 @@ import { closeModal } from './ui.js';
 import { icon } from './icons.js';
 import { homeView } from './views/home.js';
 import { newHabitView, editHabitView } from './views/form.js';
+import { detailView } from './views/detail.js';
 
 const app = document.getElementById('app');
 app.innerHTML = `<main class="shell"></main><nav class="dock" aria-label="Main"></nav>`;
@@ -22,6 +24,7 @@ setRoutes(
   [
     [/^\/$/, homeView, { dock: 'home' }],
     [/^\/new$/, newHabitView, { form: true }],
+    [/^\/habit\/([\w-]+)$/, detailView],
     [/^\/habit\/([\w-]+)\/edit$/, editHabitView, { form: true }],
   ],
   render,
