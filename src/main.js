@@ -4,19 +4,28 @@ import '@fontsource/jetbrains-mono/700.css';
 import './styles/base.css';
 import './styles/components.css';
 import './styles/home.css';
+import './styles/form.css';
 
 import { getState, subscribe } from './store.js';
 import { setRoutes, startRouter, match, currentPath } from './router.js';
 import { closeModal } from './ui.js';
 import { icon } from './icons.js';
 import { homeView } from './views/home.js';
+import { newHabitView, editHabitView } from './views/form.js';
 
 const app = document.getElementById('app');
 app.innerHTML = `<main class="shell"></main><nav class="dock" aria-label="Main"></nav>`;
 const shell = app.querySelector('.shell');
 const dock = app.querySelector('.dock');
 
-setRoutes([[/^\/$/, homeView, { dock: 'home' }]], render);
+setRoutes(
+  [
+    [/^\/$/, homeView, { dock: 'home' }],
+    [/^\/new$/, newHabitView, { form: true }],
+    [/^\/habit\/([\w-]+)\/edit$/, editHabitView, { form: true }],
+  ],
+  render,
+);
 
 let current = null;
 let lastPath = null;

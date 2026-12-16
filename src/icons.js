@@ -5,7 +5,7 @@ const paths = {
   smoking:
     '<path d="M2.5 14h13v4h-13z"/><path d="M11.5 14v4"/><path d="M18.5 14v4"/><path d="M21.5 14v4"/><path d="M17 10.5c0-2.5 3-2.5 3-5"/><path d="M20.5 9c0-1.6 1.5-2 1.5-3.5"/>',
   vaping:
-    '<rect x="9" y="9" width="6" height="13" rx="2"/><path d="M10.5 9V5.5h3V9"/><path d="M12 17.5v.01"/><path d="M4 6.5a2.5 2.5 0 0 1 4-2 2.5 2.5 0 0 1 4.5 0"/><path d="M15 4a2.5 2.5 0 0 1 5 1.5"/>',
+    '<rect x="9" y="10" width="6" height="12" rx="2"/><path d="M10.5 10V7.5h3V10"/><path d="M12 17.5v.01"/><path d="M5.5 6a2.2 2.2 0 0 1 2.8-2.4 3 3 0 0 1 5.4-.4 2.4 2.4 0 0 1 4 2.6"/>',
   alcohol:
     '<path d="M7 3h10l-.6 5.5a4.4 4.4 0 0 1-8.8 0z"/><path d="M7.4 7h9.2"/><path d="M12 13v8"/><path d="M8 21h8"/>',
   sugar:

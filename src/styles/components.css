@@ -219,6 +219,10 @@
   transform: translateX(-50%);
 }
 
+.dock[hidden] {
+  display: none;
+}
+
 .dock a {
   display: flex;
   align-items: center;
