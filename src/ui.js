@@ -31,7 +31,7 @@ export function modal({ title, text = '', body = '', actions = [], accent }) {
     const overlay = document.createElement('div');
     overlay.className = 'overlay';
     overlay.innerHTML = `
-      <div class="sheet box" role="dialog" aria-modal="true" aria-label="${esc(title)}"
+      <div class="sheet box" tabindex="-1" role="dialog" aria-modal="true" aria-label="${esc(title)}"
         ${accent ? `style="--accent:${esc(accent)}"` : ''}>
         <h2>${esc(title)}</h2>
         ${text ? `<p>${esc(text)}</p>` : ''}
@@ -62,7 +62,7 @@ export function modal({ title, text = '', body = '', actions = [], accent }) {
     document.addEventListener('keydown', onKey);
     closeOpenModal = done;
     document.body.appendChild(overlay);
-    sheet.querySelector('.actions .btn:last-child')?.focus({ preventScroll: true });
+    sheet.focus({ preventScroll: true });
   });
 }
 

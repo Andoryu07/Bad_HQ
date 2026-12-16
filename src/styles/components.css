@@ -483,3 +483,7 @@ textarea.input {
     transform: translate(-50%, 10px) rotate(-1.5deg);
   }
 }
+
+.overlay .sheet:focus {
+  outline: none;
+}

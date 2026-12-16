@@ -6,6 +6,7 @@ import './styles/components.css';
 import './styles/home.css';
 import './styles/form.css';
 import './styles/detail.css';
+import './styles/settings.css';
 
 import { getState, subscribe } from './store.js';
 import { setRoutes, startRouter, match, currentPath } from './router.js';
@@ -14,6 +15,7 @@ import { icon } from './icons.js';
 import { homeView } from './views/home.js';
 import { newHabitView, editHabitView } from './views/form.js';
 import { detailView } from './views/detail.js';
+import { settingsView } from './views/settings.js';
 
 const app = document.getElementById('app');
 app.innerHTML = `<main class="shell"></main><nav class="dock" aria-label="Main"></nav>`;
@@ -26,6 +28,7 @@ setRoutes(
     [/^\/new$/, newHabitView, { form: true }],
     [/^\/habit\/([\w-]+)$/, detailView],
     [/^\/habit\/([\w-]+)\/edit$/, editHabitView, { form: true }],
+    [/^\/settings$/, settingsView, { dock: 'settings' }],
   ],
   render,
 );
