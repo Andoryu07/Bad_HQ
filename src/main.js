@@ -16,6 +16,7 @@ import { homeView } from './views/home.js';
 import { newHabitView, editHabitView } from './views/form.js';
 import { detailView } from './views/detail.js';
 import { settingsView } from './views/settings.js';
+import { setupOffline } from './pwa.js';
 
 const app = document.getElementById('app');
 app.innerHTML = `<main class="shell"></main><nav class="dock" aria-label="Main"></nav>`;
@@ -92,3 +93,4 @@ document.addEventListener('visibilitychange', () => {
 });
 
 startRouter();
+setupOffline();
