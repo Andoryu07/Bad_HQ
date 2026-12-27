@@ -25,7 +25,6 @@
   color: var(--paper);
   font-size: 26px;
   font-weight: 700;
-  transform: rotate(-3deg);
 }
 
 /* ---------- Ledger strip ---------- */
@@ -95,16 +94,11 @@
   color: inherit;
   text-decoration: none;
   border-top-left-radius: 0;
-  transform: rotate(var(--tilt, -0.5deg));
   transition: transform 0.15s, box-shadow 0.15s;
 }
 
-.case:nth-child(even) {
-  --tilt: 0.5deg;
-}
-
 .case:active {
-  transform: translate(3px, 3px) rotate(0deg);
+  transform: translate(3px, 3px);
   box-shadow: 1px 1px 0 var(--shadow);
 }
 
@@ -164,7 +158,6 @@
   border: var(--bw) dashed var(--line);
   border-radius: 50%;
   line-height: 1;
-  transform: rotate(8deg);
 }
 
 .lvl small {

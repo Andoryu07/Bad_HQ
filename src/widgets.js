@@ -10,15 +10,15 @@ import { isNative } from './native.js';
 const BADGE = 132; // pixels: the 44dp the widget picker shows, at 3x
 const badges = new Map();
 
-// The app's tilted icon badge, as a base64 PNG.
+// The app's icon badge, as a base64 PNG.
 async function drawBadge(name, color) {
   const key = name + color;
   if (badges.has(key)) return badges.get(key);
   const glyph = icon(name, { size: 24 }).replace('<svg', '<svg x="10" y="10"').replaceAll('currentColor', '#141210');
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${BADGE}" height="${BADGE}" viewBox="0 0 44 44">
-    <g transform="rotate(-5 22 22)"><rect x="5.5" y="5.5" width="35" height="35" rx="10" fill="#141210"/>
+    <rect x="5.5" y="5.5" width="35" height="35" rx="10" fill="#141210"/>
     <rect x="4" y="4" width="35" height="35" rx="10" fill="${color}" stroke="#141210" stroke-width="2"/>
-    <g transform="translate(-0.5 -0.5)">${glyph}</g></g></svg>`;
+    <g transform="translate(-0.5 -0.5)">${glyph}</g></svg>`;
   const img = new Image();
   img.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
   await img.decode();

@@ -75,7 +75,6 @@
   border-radius: 6px;
   background: var(--ink);
   color: var(--paper);
-  transform: rotate(-6deg);
 }
 
 .about .label {
