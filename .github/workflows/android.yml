@@ -38,6 +38,9 @@ jobs:
           npm ci
           npm run build
 
+      - name: Run app unit tests
+        run: npm test
+
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -50,7 +53,7 @@ jobs:
       - name: Copy web app into the Android project
         run: npx cap sync android
 
-      - name: Run unit tests
+      - name: Run Android unit tests
         working-directory: android
         run: |
           chmod +x gradlew
