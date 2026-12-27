@@ -231,7 +231,7 @@ export function detailView(root, id) {
   };
 
   root.querySelector('[data-delete]').onclick = async () => {
-    const ok = await confirm('Close this case?', `"${habit.name}" and its whole history will be deleted from this phone. This cannot be undone.`, {
+    const ok = await confirm('Close this case?', `"${habit.name}" and its whole history will be deleted from this device. This cannot be undone.`, {
       yes: 'Delete',
       danger: true,
     });

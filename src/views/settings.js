@@ -18,7 +18,7 @@ function currencyLabel(code) {
 }
 
 async function restore(text) {
-  const ok = await confirm('Restore backup?', 'Everything currently on this phone will be replaced by the backup.', {
+  const ok = await confirm('Restore backup?', 'Everything currently on this device will be replaced by the backup.', {
     yes: 'Restore',
     danger: true,
   });
@@ -51,7 +51,7 @@ export function settingsView(root) {
 
     <section class="panel box">
       <h2>${icon('moon', { size: 22 })} Lights</h2>
-      <p>Day shift, night shift, or follow the phone.</p>
+      <p>Day shift, night shift, or follow your device.</p>
       <div class="seg" data-theme-seg>
         ${[
           ['auto', 'Auto'],
@@ -65,7 +65,7 @@ export function settingsView(root) {
 
     <section class="panel box">
       <h2>${icon('lock', { size: 22 })} Evidence locker</h2>
-      <p>Your ${habits.length} case${habits.length === 1 ? '' : 's'} live only on this device. Nothing is uploaded. Make a backup before switching phones.</p>
+      <p>Your ${habits.length} case${habits.length === 1 ? '' : 's'} live only on this device. Nothing is uploaded. Make a backup before switching devices.</p>
       <div class="panel-actions">
         <button class="btn" data-save>${icon('download', { size: 20 })} Save backup file</button>
         <button class="btn" data-copy>${icon('copy', { size: 20 })} Copy backup code</button>
