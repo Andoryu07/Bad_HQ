@@ -23,6 +23,21 @@ export async function setupBackButton(closeSheet) {
   });
 }
 
+// Tapping a widget opens the app with a badhq://habit/<id> link.
+export async function setupHabitLinks(beforeOpen) {
+  if (!isNative) return;
+  const { App } = await import('@capacitor/app');
+  const open = (url) => {
+    const m = /^badhq:\/\/habit\/([\w-]+)$/.exec(url || '');
+    if (!m) return;
+    beforeOpen();
+    go(`/habit/${m[1]}`);
+  };
+  App.addListener('appUrlOpen', ({ url }) => open(url));
+  const launch = await App.getLaunchUrl();
+  if (launch) open(launch.url);
+}
+
 // Android WebView cannot "download" a file, so the backup is written to the
 // app's cache and handed to the share sheet (save to Files, Drive, email...).
 export async function shareBackupFile(name, text) {
