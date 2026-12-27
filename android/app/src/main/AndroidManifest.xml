@@ -20,6 +20,41 @@
             </intent-filter>
         </activity>
 
+        <!-- Home screen widgets -->
+        <receiver
+            android:name=".widget.HabitWidget"
+            android:exported="false"
+            android:label="@string/widget_habit_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_habit_info" />
+        </receiver>
+        <receiver
+            android:name=".widget.OverviewWidget"
+            android:exported="false"
+            android:label="@string/widget_overview_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_overview_info" />
+        </receiver>
+        <service
+            android:name=".widget.OverviewWidgetService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <activity
+            android:name=".widget.HabitWidgetPicker"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/picker_title"
+            android:taskAffinity=""
+            android:theme="@style/WidgetPickerTheme">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

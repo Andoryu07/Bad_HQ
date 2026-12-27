@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_card">#FFFDF7</color>
+    <color name="widget_ink">#141210</color>
+    <color name="widget_soft">#6A6356</color>
+    <color name="widget_track">#E9E2D2</color>
+    <color name="widget_page">#F3EEE3</color>
+    <bool name="widget_light_bars">true</bool>
+</resources>

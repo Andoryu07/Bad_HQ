@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_habit_label">One habit</string>
+    <string name="widget_habit_description">Clean time for one habit and progress to its next milestone.</string>
+    <string name="widget_overview_label">All habits</string>
+    <string name="widget_overview_description">Clean time and next milestone for every habit you have locked up.</string>
+    <string name="widget_days">%1$dd</string>
+    <string name="widget_hours">%1$dh</string>
+    <string name="widget_percent">%1$d%%</string>
+    <string name="widget_next">Next: %1$s</string>
+    <string name="widget_all_cleared">All levels cleared</string>
+    <string name="widget_locked_up">%1$d locked up</string>
+    <string name="widget_empty">Nothing locked up yet. Tap to open Bad HQ.</string>
+    <string name="widget_pick_again">This case is closed. Tap to pick another habit.</string>
+    <string name="picker_title">Which habit goes on the widget?</string>
+    <string name="picker_empty">No habits to show yet. Open Bad HQ first, then add the widget again.</string>
+    <string name="picker_open">Open Bad HQ</string>
+</resources>
