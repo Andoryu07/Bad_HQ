@@ -1,14 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <rect width="1024" height="1024" fill="#C6F432"/>
-  <g fill="#141210" opacity="0.14">
-    <circle cx="128" cy="128" r="10"/><circle cx="256" cy="128" r="10"/><circle cx="384" cy="128" r="10"/><circle cx="512" cy="128" r="10"/><circle cx="640" cy="128" r="10"/><circle cx="768" cy="128" r="10"/><circle cx="896" cy="128" r="10"/>
-    <circle cx="128" cy="896" r="10"/><circle cx="256" cy="896" r="10"/><circle cx="384" cy="896" r="10"/><circle cx="512" cy="896" r="10"/><circle cx="640" cy="896" r="10"/><circle cx="768" cy="896" r="10"/><circle cx="896" cy="896" r="10"/>
+  <!-- A grumpy bad habit, locked up. The art runs past the 1024 square on
+       purpose: Android adaptive icons need the extra bleed around it. -->
+  <g id="background">
+    <rect x="-256" y="-256" width="1536" height="1536" fill="#C6F432"/>
   </g>
-  <g id="lock" transform="rotate(-8 512 540)">
-    <path d="M339 470 V360 a160 160 0 0 1 320 0 V470" fill="none" stroke="#141210" stroke-width="64" stroke-linecap="round"/>
-    <rect x="294" y="474" width="470" height="360" rx="56" fill="#141210"/>
-    <rect x="264" y="444" width="470" height="360" rx="56" fill="#FF6A45" stroke="#141210" stroke-width="32"/>
-    <circle cx="499" cy="590" r="46" fill="#141210"/>
-    <rect x="477" y="600" width="44" height="116" rx="20" fill="#141210"/>
+  <g id="foreground" stroke="#141210" stroke-linejoin="round" stroke-linecap="round">
+    <g id="creature" stroke-width="32">
+      <path d="M306 372 C250 300 252 196 316 120 C322 196 366 246 440 268 Z" fill="#FFFDF7"/>
+      <path d="M718 372 C774 300 772 196 708 120 C702 196 658 246 584 268 Z" fill="#FFFDF7"/>
+      <path d="M232 1300 V560 C232 356 348 246 512 246 C676 246 792 356 792 560 V1300 Z" fill="#FF6A45"/>
+      <ellipse cx="376" cy="506" rx="88" ry="98" fill="#FFFDF7"/>
+      <ellipse cx="648" cy="506" rx="88" ry="98" fill="#FFFDF7"/>
+      <circle cx="402" cy="524" r="36" fill="#141210"/>
+      <circle cx="622" cy="524" r="36" fill="#141210"/>
+      <path d="M284 388 L462 466" fill="none" stroke-width="54"/>
+      <path d="M740 388 L562 466" fill="none" stroke-width="54"/>
+      <path d="M572 752 L618 668 L650 790 Z" fill="#FFFDF7" stroke-width="26"/>
+      <path d="M360 806 C410 722 614 722 664 806" fill="none" stroke-width="40"/>
+    </g>
+    <g id="bars" fill="#141210" stroke="none">
+      <rect x="120" y="-256" width="60" height="1536"/>
+      <rect x="482" y="-256" width="60" height="1536"/>
+      <rect x="844" y="-256" width="60" height="1536"/>
+    </g>
+    <g id="hands" fill="#FF6A45" stroke-width="28">
+      <rect x="82" y="600" width="156" height="74" rx="37"/>
+      <rect x="76" y="674" width="156" height="74" rx="37"/>
+      <rect x="84" y="748" width="146" height="74" rx="37"/>
+      <rect x="786" y="600" width="156" height="74" rx="37"/>
+      <rect x="792" y="674" width="156" height="74" rx="37"/>
+      <rect x="794" y="748" width="146" height="74" rx="37"/>
+    </g>
   </g>
 </svg>
