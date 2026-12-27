@@ -3,6 +3,8 @@
   max-width: 520px;
   margin: 0 auto;
   padding: calc(var(--top) + 18px) 18px calc(var(--bottom) + 120px);
+  /* tilted cards and entry animations must never make the page pan sideways */
+  overflow-x: clip;
 }
 
 .view {
@@ -366,7 +368,7 @@ textarea.input {
 
 .two {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 

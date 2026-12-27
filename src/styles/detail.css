@@ -49,13 +49,15 @@
 
 /* ---------- Odometer ---------- */
 .odo {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
 .odo-cell {
-  padding: 12px 4px 9px;
+  flex: 1 1 auto;
+  min-width: max-content;
+  padding: 12px 6px 9px;
   text-align: center;
   border-radius: 12px;
   box-shadow: 3px 3px 0 var(--shadow);
@@ -127,7 +129,7 @@
 /* ---------- Stat tiles ---------- */
 .stats {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   margin-top: 26px;
 }

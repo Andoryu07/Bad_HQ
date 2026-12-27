@@ -6,7 +6,7 @@ import { elapsed, split, pad, progress, savings, money, minutesText, countText }
 
 function clockHtml(ms) {
   const { d, h, m, s } = split(ms);
-  return `${d}<u>d</u>${pad(h)}<u>h</u>${pad(m)}<u>m</u>${pad(s)}<u>s</u>`;
+  return `<span>${d}<u>d</u></span><span>${pad(h)}<u>h</u></span><span>${pad(m)}<u>m</u></span><span>${pad(s)}<u>s</u></span>`;
 }
 
 function caseNumber(index) {
