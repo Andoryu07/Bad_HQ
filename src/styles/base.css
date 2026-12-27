@@ -27,7 +27,7 @@
   --ink-soft: #a59d8f;
   --line: #f3eee3;
   --shadow: #f3eee3;
-  --dot: rgba(243, 238, 227, 0.08);
+  --dot: transparent;
   --stamp: #ff6a45;
   --hatch: rgba(0, 0, 0, 0.22);
   color-scheme: dark;
