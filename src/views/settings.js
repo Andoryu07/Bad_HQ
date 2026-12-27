@@ -83,7 +83,7 @@ export function settingsView(root) {
     </section>
 
     <footer class="about">
-      <div class="about-logo"><span>BAD</span><span>HQ</span></div>
+      <div class="about-logo"><span>Bad</span><span>HQ</span></div>
       <p class="label">Version ${__APP_VERSION__} · Works offline · No account · No tracking</p>
     </footer>`;
 

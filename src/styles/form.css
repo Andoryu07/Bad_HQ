@@ -39,11 +39,9 @@
 }
 
 .cat-name {
-  font-weight: 800;
-  font-stretch: 80%;
+  font-weight: 700;
   font-size: 14px;
-  line-height: 1.05;
-  text-transform: uppercase;
+  line-height: 1.15;
 }
 
 @keyframes tile-in {
@@ -85,11 +83,9 @@
 .preview-text b {
   display: block;
   margin-top: 4px;
-  font-size: 30px;
-  font-weight: 800;
-  font-stretch: 75%;
-  line-height: 0.95;
-  text-transform: uppercase;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
   overflow-wrap: anywhere;
 }
 
@@ -131,10 +127,9 @@
   align-items: center;
   gap: 10px;
   margin: 26px 2px 10px;
-  font-size: 19px;
-  font-weight: 800;
-  font-stretch: 85%;
-  line-height: 1.1;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .q-num {

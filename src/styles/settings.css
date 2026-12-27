@@ -3,11 +3,9 @@
 }
 
 .page-head h1 {
-  font-size: 64px;
-  font-weight: 800;
-  font-stretch: 75%;
-  line-height: 0.9;
-  text-transform: uppercase;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .panel {
@@ -19,10 +17,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 22px;
-  font-weight: 800;
-  font-stretch: 80%;
-  text-transform: uppercase;
+  font-size: 19px;
+  font-weight: 700;
 }
 
 .panel p {
@@ -70,9 +66,8 @@
   display: inline-flex;
   gap: 4px;
   margin-bottom: 10px;
-  font-size: 30px;
-  font-weight: 800;
-  font-stretch: 75%;
+  font-size: 22px;
+  font-weight: 700;
 }
 
 .about-logo span:last-child {

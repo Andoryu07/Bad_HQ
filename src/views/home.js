@@ -66,7 +66,7 @@ export function homeView(root) {
   root.innerHTML = `
     <header class="hq-head">
       <div class="hq-logo" aria-label="Bad HQ">
-        <span class="bad">BAD</span><span class="hq">HQ</span>
+        <span class="bad">Bad</span><span class="hq">HQ</span>
       </div>
       <p class="label">Containment unit for bad habits · ${esc(today)}</p>
     </header>

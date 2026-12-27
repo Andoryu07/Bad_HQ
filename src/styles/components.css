@@ -194,12 +194,10 @@
 
 .topbar .title b {
   display: block;
-  font-size: 22px;
-  font-weight: 800;
-  font-stretch: 75%;
+  font-size: 19px;
+  font-weight: 700;
   letter-spacing: 0.02em;
-  text-transform: uppercase;
-  line-height: 1;
+  line-height: 1.15;
 }
 
 .topbar .spacer {
@@ -417,11 +415,9 @@ textarea.input {
 }
 
 .sheet h2 {
-  font-size: 28px;
-  font-weight: 800;
-  font-stretch: 75%;
-  line-height: 1;
-  text-transform: uppercase;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.15;
   margin-bottom: 8px;
 }
 
