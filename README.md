@@ -13,6 +13,8 @@ the money and time you have taken back.
 - Live clock down to the second, 13 milestone levels from *First hour* to *Ten years*
 - Slip-up log that keeps your best streak and what triggered each relapse
 - Day and night themes
+- Android home screen widgets: one habit, or a scrolling list of all of them, each with a
+  running clean-time clock and a progress bar to the next milestone
 - No account, no tracking: all data stays on the phone, with backup / restore to a file
 
 ## Install on Android (APK)
