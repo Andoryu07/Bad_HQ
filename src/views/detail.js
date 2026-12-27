@@ -5,6 +5,7 @@ import { esc, modal, confirm, toast, toLocalInput, fromLocalInput } from '../ui.
 import { go, back } from '../router.js';
 import {
   elapsed,
+  cleanTime,
   split,
   pad,
   progress,
@@ -50,7 +51,7 @@ function updateDigits(el, str) {
 }
 
 function statsHtml(h, currency, ms) {
-  const sv = savings(h, ms);
+  const sv = savings(h, cleanTime(h));
   const best = Math.max(h.bestStreakMs, ms);
   const cells = [
     ['money', 'Money saved', h.moneyPerWeek > 0 ? money(sv.money, currency) : '—'],
@@ -209,7 +210,7 @@ export function detailView(root, id) {
   root.querySelector('[data-relapse]').onclick = async () => {
     const res = await modal({
       title: 'Incident report',
-      text: 'It happens. Log it, reset the clock, and go again. Your best streak is kept.',
+      text: 'It happens. Log it, reset the clock, and go again. Your best streak and savings are kept.',
       accent: habit.color,
       body: `
         <label class="field"><span class="label">When did it happen?</span>

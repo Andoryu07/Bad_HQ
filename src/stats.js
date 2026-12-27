@@ -25,6 +25,22 @@ export function elapsed(habit, now = Date.now()) {
   return Math.max(0, now - habit.start);
 }
 
+// All clean time since the habit was booked: the current streak plus the ones that
+// ended in a slip-up. Dates can be moved back by hand, so overlaps count only once.
+export function cleanTime(habit, now = Date.now()) {
+  const spans = habit.relapses.map((r) => [r.at - r.streakMs, r.at]);
+  if (now > habit.start) spans.push([habit.start, now]);
+  spans.sort((a, b) => a[0] - b[0]);
+  let total = habit.olderCleanMs;
+  let end = -Infinity;
+  for (const [from, to] of spans) {
+    if (to <= end) continue;
+    total += to - Math.max(from, end);
+    end = to;
+  }
+  return total;
+}
+
 export function split(ms) {
   const total = Math.floor(ms / SEC);
   return {

@@ -2,7 +2,7 @@ import { getState } from '../store.js';
 import { getCategory } from '../catalog.js';
 import { icon } from '../icons.js';
 import { esc } from '../ui.js';
-import { elapsed, split, pad, progress, savings, money, minutesText, countText } from '../stats.js';
+import { elapsed, cleanTime, split, pad, progress, savings, money, minutesText, countText } from '../stats.js';
 
 function clockHtml(ms) {
   const { d, h, m, s } = split(ms);
@@ -16,7 +16,7 @@ function caseNumber(index) {
 function liveHtml(h, currency, now) {
   const ms = elapsed(h, now);
   const pr = progress(ms);
-  const sv = savings(h, ms);
+  const sv = savings(h, cleanTime(h, now));
   const chips = [];
   if (h.moneyPerWeek > 0) chips.push(`${icon('money', { size: 16 })}<b>${esc(money(sv.money, currency))}</b>`);
   if (h.minutesPerWeek > 0) chips.push(`${icon('clock', { size: 16 })}<b>${minutesText(sv.minutes)}</b>`);
@@ -42,7 +42,7 @@ export function totals(habits, now) {
   let minutes = 0;
   let avoided = 0;
   for (const h of habits) {
-    const sv = savings(h, elapsed(h, now));
+    const sv = savings(h, cleanTime(h, now));
     moneySaved += sv.money;
     minutes += sv.minutes;
     avoided += sv.avoided;

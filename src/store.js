@@ -36,8 +36,17 @@ function num(v, fallback = 0) {
   return Number.isFinite(n) && n >= 0 ? n : fallback;
 }
 
+const MAX_RELAPSES = 200;
+
 function normalizeHabit(h) {
   const now = Date.now();
+  const relapses = (Array.isArray(h.relapses) ? h.relapses : []).map((r) => ({
+    at: num(r.at, now),
+    streakMs: num(r.streakMs),
+    note: String(r.note || '').slice(0, 200),
+  }));
+  // Slip-ups too old for the log still count towards the lifetime savings.
+  const dropped = relapses.slice(0, -MAX_RELAPSES);
   return {
     id: String(h.id || uid()),
     category: String(h.category || 'custom'),
@@ -51,11 +60,8 @@ function normalizeHabit(h) {
     minutesPerWeek: num(h.minutesPerWeek),
     reason: String(h.reason || '').slice(0, 500),
     bestStreakMs: num(h.bestStreakMs),
-    relapses: Array.isArray(h.relapses)
-      ? h.relapses
-          .map((r) => ({ at: num(r.at, now), streakMs: num(r.streakMs), note: String(r.note || '').slice(0, 200) }))
-          .slice(-200)
-      : [],
+    olderCleanMs: dropped.reduce((sum, r) => sum + r.streakMs, num(h.olderCleanMs)),
+    relapses: relapses.slice(-MAX_RELAPSES),
   };
 }
 
