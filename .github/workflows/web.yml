@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: web-deploy
@@ -31,7 +32,30 @@ jobs:
           node-version: 24
           cache: npm
 
+      # The website shows the same number as the release built from this commit,
+      # or the latest release when this commit does not make a new one.
+      - name: Work out version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 1 2 3 4 5 6; do
+            RUN=$(gh run list --workflow android.yml --commit "$GITHUB_SHA" --limit 1 --json number --jq '.[0].number // empty')
+            [ -n "$RUN" ] && break
+            sleep 5
+          done
+          if [ -n "$RUN" ]; then
+            BASE=$(node -p "require('./package.json').version.split('.').slice(0,2).join('.')")
+            VERSION="$BASE.$RUN"
+          else
+            VERSION=$(gh release view --json tagName --jq '.tagName | ltrimstr("v")')
+          fi
+          echo "Version $VERSION"
+          echo "name=$VERSION" >> "$GITHUB_OUTPUT"
+
       - name: Build
+        env:
+          BADHQ_VERSION: ${{ steps.version.outputs.name }}
         run: |
           npm ci
           npm run build

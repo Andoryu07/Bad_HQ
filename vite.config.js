@@ -9,7 +9,8 @@ const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 
 export default defineConfig({
   base: './',
   define: {
-    __APP_VERSION__: JSON.stringify(pkg.version),
+    // GitHub passes in the number of the release it is building.
+    __APP_VERSION__: JSON.stringify(process.env.BADHQ_VERSION || pkg.version),
   },
   build: {
     outDir: 'dist',
