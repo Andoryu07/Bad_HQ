@@ -27,6 +27,15 @@ Direct link: <https://github.com/Andoryu07/Bad_HQ/releases/latest/download/Bad-H
 
 The app runs entirely offline; everything it needs is inside the APK.
 
+## Install on Windows
+
+1. Download [Bad-HQ-Setup.exe](https://github.com/Andoryu07/Bad_HQ/releases/latest/download/Bad-HQ-Setup.exe) and open it.
+2. The app is not signed, so Windows may say it protected your PC. Choose **More info**, then **Run anyway**.
+
+It installs for your user only, adds a Start menu shortcut and works offline. To update, run the
+newer installer over it; your data stays. The phone, web and Windows versions each keep their own data. Use
+the backup file in *Setup* to move it between them.
+
 ## Use it on the web / install from the browser
 
 <https://andoryu07.github.io/Bad_HQ/>
@@ -49,7 +58,16 @@ npm run android:sync   # build the web app and copy it into android/
 npm run android:open   # open the project in Android Studio
 ```
 
-Every push to `main` builds a new APK with GitHub Actions and publishes it as a release,
+Windows (after `npm run build`, on a Windows PC):
+
+```bash
+cd desktop
+npm install
+npm run dist           # builds desktop/out/Bad-HQ-Setup.exe
+npm test -- "out/win-unpacked/Bad HQ.exe"   # checks that the built app opens and works
+```
+
+Every push to `main` builds a new APK and Windows installer with GitHub Actions and publishes them as a release,
 and redeploys the web version to GitHub Pages.
 
 ### APK signing
@@ -70,5 +88,5 @@ version has to replace the old one by uninstalling first (export a backup before
 ## Tech
 
 Vanilla JavaScript + Vite, a service worker (vite-plugin-pwa) for offline use, and
-Capacitor to package the same app as a native Android APK. Fonts: Bricolage Grotesque and
+Capacitor to package the same app as a native Android APK, and Electron for the Windows app. Fonts: Bricolage Grotesque and
 JetBrains Mono, bundled locally.
