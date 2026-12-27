@@ -266,12 +266,11 @@
 .dock .add {
   display: grid;
   place-items: center;
-  width: 60px;
-  height: 60px;
-  margin: -14px 4px;
+  width: 48px;
+  margin: 0 4px;
   padding: 0;
   border: var(--bw) solid #141210;
-  border-radius: 18px;
+  border-radius: 14px;
   background: #c6f432;
   color: #141210;
   box-shadow: 3px 3px 0 #141210;

@@ -68,7 +68,7 @@ function renderDock(active) {
   dock.hidden = false;
   dock.innerHTML = `
     <a href="#/" class="${active === 'home' ? 'on' : ''}">${icon('home', { size: 20 })}HQ</a>
-    <a href="#/new" class="add" aria-label="Book a new habit">${icon('plus', { size: 30, stroke: 3 })}</a>
+    <a href="#/new" class="add" aria-label="Book a new habit">${icon('plus', { size: 26, stroke: 3 })}</a>
     <a href="#/settings" class="${active === 'settings' ? 'on' : ''}">${icon('gear', { size: 20 })}Setup</a>`;
 }
 
