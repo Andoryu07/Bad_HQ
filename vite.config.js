@@ -44,6 +44,10 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
+        // Switch to a new version right away. Without these it stays "waiting",
+        // and reloading keeps showing the old one until every tab is closed.
+        skipWaiting: true,
+        clientsClaim: true,
       },
     }),
   ],
