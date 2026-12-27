@@ -18,6 +18,24 @@
   }
 }
 
+/* Opened with a swipe: slide in from that side */
+.view.from-right {
+  --from: 60%;
+  animation: slide-in 0.26s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.view.from-left {
+  --from: -60%;
+  animation: slide-in 0.26s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+
 /* ---------- Brutalist primitives ---------- */
 .box {
   background: var(--card);

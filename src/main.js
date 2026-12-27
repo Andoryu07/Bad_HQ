@@ -9,7 +9,8 @@ import './styles/detail.css';
 import './styles/settings.css';
 
 import { getState, subscribe } from './store.js';
-import { setRoutes, startRouter, match, currentPath } from './router.js';
+import { setRoutes, startRouter, match, currentPath, go } from './router.js';
+import { setupSwipe } from './swipe.js';
 import { closeModal } from './ui.js';
 import { icon } from './icons.js';
 import { homeView } from './views/home.js';
@@ -38,6 +39,7 @@ setRoutes(
 
 let current = null;
 let lastPath = null;
+let slide = ''; // set while a swipe opens the next screen
 
 function render() {
   closeModal();
@@ -49,6 +51,7 @@ function render() {
   shell.innerHTML = '<div class="view"></div>';
   const view = shell.firstElementChild;
   if (samePath) view.style.animation = 'none';
+  else if (slide) view.classList.add(slide);
   current = found.view(view, ...found.params) || null;
 
   renderDock(found.opts.dock);
@@ -68,6 +71,18 @@ function renderDock(active) {
     <a href="#/new" class="add" aria-label="Book a new habit">${icon('plus', { size: 30, stroke: 3 })}</a>
     <a href="#/settings" class="${active === 'settings' ? 'on' : ''}">${icon('gear', { size: 20 })}Setup</a>`;
 }
+
+// Swipe between the sections, in the same order as the dock.
+const sections = ['/', '/new', '/settings'];
+setupSwipe((step) => {
+  const at = sections.indexOf(currentPath());
+  const to = sections[at + step];
+  // Not while filling in a new habit: the answers would be lost.
+  if (at < 0 || !to || shell.querySelector('form')) return;
+  slide = step > 0 ? 'from-right' : 'from-left';
+  go(to);
+  slide = '';
+});
 
 // Theme: follow the phone unless the user picked one.
 const media = window.matchMedia('(prefers-color-scheme: dark)');
