@@ -11,7 +11,7 @@ the money and time you have taken back.
 - When booking a habit it asks how many times a week you do it, and how much money and
   time it costs you a week, then shows what a clean year is worth
 - Live clock down to the second, 13 milestone levels from *First hour* to *Ten years*
-- Slip-up log that keeps your best streak and what triggered each relapse
+- Slip-up log that keeps your best streak, your savings and what triggered each relapse
 - Day and night themes
 - Android home screen widgets: one habit, or a scrolling list of all of them, each with a
   running clean-time clock and a progress bar to the next milestone
