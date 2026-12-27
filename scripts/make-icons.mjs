@@ -1,5 +1,5 @@
 // Renders the app icon (assets/icon.svg) into every size the web app and
-// the Android app need. Run with: node scripts/make-icons.mjs
+// the Android and Windows apps need. Run with: node scripts/make-icons.mjs
 import sharp from 'sharp';
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -28,6 +28,9 @@ await png(full, 512, 'public/icons/icon-512.png');
 await png(full, 180, 'public/icons/apple-touch-icon.png');
 // Maskable: zoom out a little so the hands survive any mask shape.
 await png(art(inner, '-90 -90 1204 1204'), 512, 'public/icons/maskable-512.png');
+
+// Windows app
+await png(rounded, 512, 'desktop/icon.png');
 
 // Android launcher icons. Adaptive layers are 108dp with the middle 72dp
 // visible, so they render the art together with its bleed.

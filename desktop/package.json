@@ -1,0 +1,39 @@
+{
+  "name": "bad-hq-desktop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Bad HQ",
+  "author": "Andoryu07",
+  "main": "main.cjs",
+  "scripts": {
+    "dist": "electron-builder --win --x64 --publish never",
+    "test": "node smoke-test.mjs"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.andoryu07.badhq",
+    "productName": "Bad HQ",
+    "publish": null,
+    "electronLanguages": ["en-US"],
+    "directories": {
+      "output": "out"
+    },
+    "files": [
+      "main.cjs",
+      "icon.png",
+      { "from": "../dist", "to": "app" }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png"
+    },
+    "nsis": {
+      "artifactName": "Bad-HQ-Setup.${ext}",
+      "differentialPackage": false,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

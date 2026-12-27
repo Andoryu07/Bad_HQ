@@ -7,6 +7,9 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Windows build output
+desktop/out/
+
 # Android build output
 android/.gradle/
 android/build/
