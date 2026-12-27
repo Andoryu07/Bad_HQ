@@ -70,6 +70,18 @@ function statsHtml(h, currency, ms) {
     .join('');
 }
 
+const STAT_SIZE = 21; // px, same as .stat b in detail.css
+
+// Shrinks values that are too long for their box. Measured rather than done in CSS,
+// so it also holds when the phone's own text size is turned up.
+function fitStats(el) {
+  for (const b of el.querySelectorAll('.stat b')) {
+    if (b.scrollWidth > b.clientWidth) {
+      b.style.fontSize = `${(STAT_SIZE * (b.clientWidth - 1)) / b.scrollWidth}px`;
+    }
+  }
+}
+
 function nextHtml(ms) {
   const pr = progress(ms);
   if (!pr.next) {
@@ -235,6 +247,7 @@ export function detailView(root, id) {
   const ladderEl = root.querySelector('[data-ladder]');
   const rankEl = root.querySelector('[data-rank]');
   let lastLevel = pr.level;
+  fitStats(statsEl);
 
   return {
     tick() {
@@ -245,6 +258,7 @@ export function detailView(root, id) {
       for (const u in odo) updateDigits(odo[u], v[u]);
       nextEl.innerHTML = nextHtml(t);
       statsEl.innerHTML = statsHtml(h, getState().settings.currency, t);
+      fitStats(statsEl);
       const p = progress(t);
       if (p.level !== lastLevel) {
         lastLevel = p.level;
