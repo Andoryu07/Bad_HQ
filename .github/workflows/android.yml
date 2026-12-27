@@ -50,6 +50,12 @@ jobs:
       - name: Copy web app into the Android project
         run: npx cap sync android
 
+      - name: Run unit tests
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:testDebugUnitTest --no-daemon --stacktrace
+
       - name: Prepare signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.BADHQ_KEYSTORE_BASE64 }}
@@ -76,7 +82,6 @@ jobs:
           BADHQ_VERSION_CODE: ${{ github.run_number }}
           BADHQ_VERSION_NAME: ${{ steps.version.outputs.name }}
         run: |
-          chmod +x gradlew
           ./gradlew assembleRelease --no-daemon --stacktrace
           mkdir -p ../out
           cp app/build/outputs/apk/release/app-release.apk ../out/Bad-HQ.apk
