@@ -39,6 +39,9 @@
 }
 
 .cat-name {
+  max-width: 100%;
+  hyphens: auto;
+  overflow-wrap: anywhere;
   font-weight: 700;
   font-size: 14px;
   line-height: 1.15;
