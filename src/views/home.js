@@ -37,7 +37,7 @@ function levelHtml(h, now) {
   return `<small>LVL</small><b>${pr.level}</b>`;
 }
 
-function totals(habits, now) {
+export function totals(habits, now) {
   let moneySaved = 0;
   let minutes = 0;
   let avoided = 0;
