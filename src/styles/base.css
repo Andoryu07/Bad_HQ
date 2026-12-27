@@ -7,7 +7,6 @@
   --ink-soft: #6a6356;
   --line: #141210;
   --shadow: #141210;
-  --dot: rgba(20, 18, 16, 0.13);
   --stamp: #e0412b;
   --hatch: rgba(20, 18, 16, 0.16);
   --bw: 2.5px;
@@ -27,7 +26,6 @@
   --ink-soft: #a59d8f;
   --line: #f3eee3;
   --shadow: #f3eee3;
-  --dot: transparent;
   --stamp: #ff6a45;
   --hatch: rgba(0, 0, 0, 0.22);
   color-scheme: dark;
@@ -54,8 +52,6 @@ body {
   margin: 0;
   min-height: 100dvh;
   background-color: var(--paper);
-  background-image: radial-gradient(var(--dot) 1.1px, transparent 1.4px);
-  background-size: 18px 18px;
   color: var(--ink);
   font-family: var(--font);
   font-size: 16px;
